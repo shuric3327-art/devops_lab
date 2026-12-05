@@ -1,0 +1,26 @@
+[Unit]
+Description=My Python Web Service (DevOps Lab)
+After=network.target
+
+[Service]
+Type=simple
+User=myappuser
+Group=myappuser
+WorkingDirectory=/opt/myapp
+ExecStart=/usr/bin/python3 /opt/myapp/server.py
+
+# Автоматичний перезапуск при падінні через 3 секунди
+Restart=always
+RestartSec=3
+
+# Ліміти ресурсів (cgroups v2)
+MemoryHigh=80M
+MemoryMax=100M
+CPUQuota=50%
+
+# Логування у systemd journal
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
